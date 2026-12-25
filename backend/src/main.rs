@@ -1,13 +1,25 @@
-use axum::{Router, routing::get};
+use axum::{Json, Router, routing::get};
+use serde::Serialize;
 
 #[tokio::main]
 async fn main() {
-    let app = Router::new().route("/", get(hello));
+    let app = Router::new().route("/health", get(health_check));
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
     axum::serve(listener, app).await.unwrap();
 }
 
-async fn hello() -> &'static str {
-    "hello"
+#[derive(Serialize)]
+struct Health {
+    message: &'static str,
+}
+
+#[derive(Serialize)]
+struct Inspect {
+    method: String,
+    path: String,
+}
+
+async fn health_check() -> Json<Health> {
+    Json(Health { message: "Ok" })
 }
