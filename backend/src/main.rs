@@ -1,5 +1,6 @@
 use axum::{Json, Router, routing::get};
 use serde::Serialize;
+use std::collections::BTreeMap;
 
 #[tokio::main]
 async fn main() {
@@ -18,6 +19,8 @@ struct Health {
 struct Inspect {
     method: String,
     path: String,
+    query: BTreeMap<String, String>,
+    headers: BTreeMap<String, String>,
 }
 
 async fn health_check() -> Json<Health> {
