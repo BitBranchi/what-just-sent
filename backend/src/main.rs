@@ -4,7 +4,7 @@ use axum::{
     http::{Method, Uri},
     routing::get,
 };
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 
 #[tokio::main]
 async fn main() {
@@ -23,13 +23,13 @@ struct Health {
     message: &'static str,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Serialize)]
 struct Pair {
     name: String,
     value: String,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Serialize)]
 struct Inspect {
     method: String,
     path: String,
