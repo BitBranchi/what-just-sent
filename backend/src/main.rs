@@ -23,7 +23,7 @@ async fn main() {
         .route("/api/inspect", get(inspect))
         .fallback_service(ServeDir::new("../frontend"));
 
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
         .await
         .expect("Address already been used.");
     axum::serve(listener, app).await.unwrap();
