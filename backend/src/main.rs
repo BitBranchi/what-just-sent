@@ -33,5 +33,7 @@ async fn inspect(uri: Uri) -> Json<Inspect> {
 }
 
 async fn health_check() -> Json<Health> {
-    Json(Health { message: "Ok" })
+    Json(Health {
+        message: "Ok, I don't why do you need this message.",
+    })
 }
