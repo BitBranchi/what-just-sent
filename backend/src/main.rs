@@ -1,10 +1,19 @@
 use axum::{
     Json, Router,
     extract::Query,
-    http::{Method, Uri},
+    http::{HeaderMap, Method, Uri},
     routing::get,
 };
 use serde::Serialize;
+
+const SENSITIVE_HEADERS: [&str; 6] = [
+    "cookie",
+    "authorization",
+    "proxy-authorization",
+    "forwarded",
+    "x-forwarded-for",
+    "x-real-ip",
+];
 
 #[tokio::main]
 async fn main() {
@@ -28,14 +37,6 @@ struct Pair {
     name: String,
     value: String,
 }
-
-#[derive(Serialize)]
-struct Inspect {
-    method: String,
-    path: String,
-    query: Vec<Pair>,
-}
-
 #[derive(Serialize)]
 struct Header {
     name: String,
@@ -44,19 +45,46 @@ struct Header {
     hidden: bool,
 }
 
+#[derive(Serialize)]
+struct Inspect {
+    method: String,
+    path: String,
+    query: Vec<Pair>,
+    headers: Vec<Header>,
+}
+
 async fn inspect(
     method: Method,
     uri: Uri,
     Query(pair): Query<Vec<(String, String)>>,
+    headers: HeaderMap,
 ) -> Json<Inspect> {
     let queries = pair
         .into_iter()
         .map(|(n, v)| Pair { name: n, value: v })
         .collect();
+    let proc_header = headers
+        .iter()
+        .map(|(n, v)| {
+            let hidden = SENSITIVE_HEADERS.contains(&n.as_str());
+            let value = if hidden {
+                "".to_string()
+            } else {
+                v.to_str().unwrap_or("[not text]").to_owned()
+            };
+            Header {
+                name: n.to_string(),
+                value,
+                note: None,
+                hidden,
+            }
+        })
+        .collect();
     let response = Inspect {
         method: method.to_string(),
         path: uri.path().to_owned(),
         query: queries,
+        headers: proc_header,
     };
     Json(response)
 }
