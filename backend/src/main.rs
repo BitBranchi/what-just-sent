@@ -1,4 +1,9 @@
-use axum::{Json, Router, http::Uri, routing::get};
+use axum::{
+    Json, Router,
+    extract::Query,
+    http::{Method, Uri},
+    routing::get,
+};
 use serde::{Deserialize, Serialize};
 
 #[tokio::main]
@@ -18,16 +23,32 @@ struct Health {
     message: &'static str,
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Deserialize, Serialize)]
+struct Pair {
+    name: String,
+    value: String,
+}
+
+#[derive(Deserialize, Serialize)]
 struct Inspect {
     method: String,
     path: String,
+    query: Vec<Pair>,
 }
 
-async fn inspect(uri: Uri) -> Json<Inspect> {
+async fn inspect(
+    method: Method,
+    uri: Uri,
+    Query(pair): Query<Vec<(String, String)>>,
+) -> Json<Inspect> {
+    let queries = pair
+        .into_iter()
+        .map(|(n, v)| Pair { name: n, value: v })
+        .collect();
     let response = Inspect {
-        method: "GET".to_string(),
+        method: method.to_string(),
         path: uri.path().to_owned(),
+        query: queries,
     };
     Json(response)
 }
