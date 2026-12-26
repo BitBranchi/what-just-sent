@@ -1,3 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
 html {
-  background-color: #000000;
+  background-color: #28262C;
+  font-family: 'Audiowide', sans-serif;
+  color: #F9F5FF;
+}
+
+h1 {
+  text-align: center;
+  font-size: min(10vw, 72px);
+  background: -webkit-linear-gradient(#F9F5FF, #D4C2FC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p {
+  font-size: min(6vw, 42px);
+}
+
+#intro {
+  text-align: center;
+}
+
+.notice-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(40, 38, 44, 0.72);
+}
+
+.notice-modal {
+  width: min(100%, 560px);
+  padding: 24px;
+  border-radius: 12px;
+  background: #34313a;
+  border: 1px solid rgba(212, 194, 252, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  animation: notice-in 320ms ease-out both;
+}
+
+.notice-modal h2 {
+  margin: 0 0 12px;
+  font-size: min(7vw, 36px);
+  color: #D4C2FC;
+}
+
+.notice-text {
+  margin: 0;
+  font-size: min(4.5vw, 22px);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.notice-close {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 18px;
+  color: #28262C;
+  background: #D4C2FC;
+  cursor: pointer;
+}
+
+.notice-close:hover {
+  background: #e2d6fd;
+}
+
+.notice-overlay.is-hidden {
+  display: none;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
