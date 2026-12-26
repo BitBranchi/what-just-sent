@@ -36,6 +36,14 @@ struct Inspect {
     query: Vec<Pair>,
 }
 
+#[derive(Serialize)]
+struct Header {
+    name: String,
+    value: String,
+    note: Option<&'static str>,
+    hidden: bool,
+}
+
 async fn inspect(
     method: Method,
     uri: Uri,
