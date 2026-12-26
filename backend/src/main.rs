@@ -1,10 +1,11 @@
-use axum::{Json, Router, routing::get};
-use serde::Serialize;
-use std::collections::BTreeMap;
+use axum::{Json, Router, http::Uri, routing::get};
+use serde::{Deserialize, Serialize};
 
 #[tokio::main]
 async fn main() {
-    let app = Router::new().route("/health", get(health_check));
+    let app = Router::new()
+        .route("/health", get(health_check))
+        .route("/api/inspect", get(inspect));
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
         .await
@@ -17,12 +18,18 @@ struct Health {
     message: &'static str,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize)]
 struct Inspect {
     method: String,
     path: String,
-    query: BTreeMap<String, String>,
-    headers: BTreeMap<String, String>,
+}
+
+async fn inspect(uri: Uri) -> Json<Inspect> {
+    let response = Inspect {
+        method: "GET".to_string(),
+        path: uri.path().to_owned(),
+    };
+    Json(response)
 }
 
 async fn health_check() -> Json<Health> {
