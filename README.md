@@ -1,5 +1,5 @@
 # 🌐 what-just-sent
-A small web page that shows the request your browser sends, with a plain-language note on each part.
+A small web page that shows the request your browser sends, with a plain-language note on each part. Click [here](https://what-just-sent.onrender.com/) to visit the page.
 
 ## 🎯 Purpose
 This project is for **learning Backend development basics with Rust programming language.**
