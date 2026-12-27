@@ -34,4 +34,4 @@ cargo build --release
 ### Notes
 
 - Run these commands from inside `backend/`, because the server looks for the page in `../frontend`.
-- It listens on `127.0.0.1:3000` by default. If the `PORT` environment variable is set
+- It listens on `127.0.0.1:3000` by default. If the `PORT` environment variable is set, it listens on `0.0.0.0` with that port, which makes it reachable from other devices.
