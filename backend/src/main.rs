@@ -7,13 +7,17 @@ use axum::{
 use serde::Serialize;
 use tower_http::services::ServeDir;
 
-const SENSITIVE_HEADERS: [&str; 6] = [
+const SENSITIVE_HEADERS: &[&str] = &[
     "cookie",
     "authorization",
     "proxy-authorization",
     "forwarded",
     "x-forwarded-for",
     "x-real-ip",
+    "cf-connecting-ip",
+    "cf-connecting-ipv6",
+    "true-client-ip",
+    "cf-ipcountry",
 ];
 
 #[tokio::main]
