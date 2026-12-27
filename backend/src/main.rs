@@ -26,10 +26,13 @@ async fn main() {
         .route("/health", get(health_check))
         .route("/api/inspect", get(inspect))
         .fallback_service(ServeDir::new("../frontend"));
-
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
+    let addr = match std::env::var("PORT") {
+        Ok(port) => format!("0.0.0.0:{port}"),
+        Err(_) => "127.0.0.1:3000".to_string(),
+    };
+    let listener = tokio::net::TcpListener::bind(&addr)
         .await
-        .expect("Address already been used.");
+        .expect("failed to bind");
     axum::serve(listener, app).await.unwrap();
 }
 
