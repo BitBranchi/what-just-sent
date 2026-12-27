@@ -103,7 +103,7 @@ async fn inspect(
 
 async fn health_check() -> Json<Health> {
     Json(Health {
-        message: "Ok, I don't why do you need this message.",
+        message: "Ok, I don't know why do you need this message.",
     })
 }
 
