@@ -1,10 +1,10 @@
-# what-just-sent
+# 🌐 what-just-sent
 A small web page that shows the request your browser sends, with a plain-language note on each part.
 
-## Purpose
+## 🎯 Purpose
 This project is for **learning Backend development basics with Rust programming language.**
 
-## Build and run
+## ⚙️ Build and run
 
 You need [Rust and Cargo](https://rustup.rs) installed.
 
