@@ -113,7 +113,7 @@ code {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(40, 38, 44, 0.72);
+  background: rgba(40, 38, 44, 0.9);
 }
 
 .notice-modal {

@@ -6,6 +6,11 @@ const headerContainer = document.getElementById("header-container");
 
 noticeClose.addEventListener("click", () => {
   noticeOverlay.classList.add("is-hidden");
+
+  load().catch((error) => {
+    console.error(error);
+    basicPara.textContent = "Could not load your request. Try reloading the page.";
+  });
 });
 
 // textContent treats everything as plain text, so visitors can't inject HTML.
@@ -45,8 +50,3 @@ async function load() {
     headerContainer.append(createRow(header.name, value, header.note));
   }
 }
-
-load().catch((error) => {
-  console.error(error);
-  basicPara.textContent = "Could not load your request. Try reloading the page.";
-});
